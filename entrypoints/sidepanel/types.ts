@@ -1,0 +1,29 @@
+export type Status = 'new' | 'doing' | 'done';
+export type TagColor = 'blue' | 'green' | 'orange' | 'purple' | 'red';
+export type View = 'kanban' | 'list' | 'table' | 'gantt' | 'calendar' | 'notes';
+
+export interface Task {
+  id: string;
+  title: string;
+  status: Status;
+  tag: string;
+  tagColor: TagColor;
+  /** Дата дедлайна в декабре 2026 (день месяца), null — без срока */
+  dueDay: number | null;
+  /** Бюджет в рублях, null — не задан */
+  budget: number | null;
+  overdue?: boolean;
+  attachments?: { images?: number; links?: number; media?: number };
+  /** Позиция на диаграмме Ганта: день начала и длительность (в днях) */
+  gantt?: { start: number; length: number };
+  /** HTML-описание для TipTap */
+  description?: string;
+}
+
+export interface Note {
+  id: string;
+  title: string;
+  /** HTML-содержимое (TipTap) */
+  content: string;
+  updatedAt: string;
+}

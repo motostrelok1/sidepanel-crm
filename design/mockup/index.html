@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sidepanel CRM — макет</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="stage">
+    <div class="panel">
+      <!-- Шапка -->
+      <header class="header">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span class="brand-name">Sidepanel CRM</span>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" title="Поиск">⌕</button>
+          <button class="avatar" title="Профиль">АД</button>
+        </div>
+      </header>
+
+      <!-- Переключатель видов -->
+      <nav class="tabs" id="tabs">
+        <button class="tab is-active" data-view="kanban">Канбан</button>
+        <button class="tab" data-view="list">Список</button>
+        <button class="tab" data-view="table">Таблица</button>
+        <button class="tab" data-view="gantt">Гант</button>
+        <button class="tab" data-view="calendar">Календарь</button>
+      </nav>
+
+      <main class="content">
+        <!-- КАНБАН -->
+        <section class="view is-active" id="view-kanban">
+          <div class="board">
+            <div class="column" data-col="new">
+              <div class="column-head">
+                <span class="column-dot" style="background:var(--purple)"></span>
+                <span class="column-title">Новые</span>
+                <span class="column-count">3</span>
+                <button class="column-add">+</button>
+              </div>
+              <div class="cards">
+                <article class="card" draggable="true" data-task>
+                  <div class="card-title">Бриф от клиента «Альфа»</div>
+                  <div class="card-meta">
+                    <span class="pill pill-purple">клиент</span>
+                    <span class="card-date">3 дек</span>
+                  </div>
+                  <div class="card-foot">
+                    <span class="attach">🖼 2</span>
+                    <span class="attach">🔗 1</span>
+                    <span class="card-avatar">МК</span>
+                  </div>
+                </article>
+                <article class="card" draggable="true" data-task>
+                  <div class="card-title">Обновить прайс на декабрь</div>
+                  <div class="card-meta">
+                    <span class="pill pill-blue">продажи</span>
+                    <span class="card-date">5 дек</span>
+                  </div>
+                </article>
+                <article class="card" draggable="true" data-task>
+                  <div class="card-title">Созвон с подрядчиком</div>
+                  <div class="card-meta">
+                    <span class="pill pill-orange">срочно</span>
+                    <span class="card-date">сегодня</span>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="column" data-col="doing">
+              <div class="column-head">
+                <span class="column-dot" style="background:var(--accent)"></span>
+                <span class="column-title">В работе</span>
+                <span class="column-count">2</span>
+                <button class="column-add">+</button>
+              </div>
+              <div class="cards">
+                <article class="card is-active-card" draggable="true" data-task>
+                  <div class="card-title">Прототип боковой панели</div>
+                  <div class="card-meta">
+                    <span class="pill pill-blue">дизайн</span>
+                    <span class="card-date">завтра</span>
+                  </div>
+                  <div class="card-foot">
+                    <span class="attach">🖼 4</span>
+                    <span class="attach">🎬 1</span>
+                    <span class="card-avatar">АД</span>
+                  </div>
+                </article>
+                <article class="card" draggable="true" data-task>
+                  <div class="card-title">Договор с «Вектор»</div>
+                  <div class="card-meta">
+                    <span class="pill pill-green">документы</span>
+                    <span class="card-date">8 дек</div>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="column" data-col="done">
+              <div class="column-head">
+                <span class="column-dot" style="background:var(--green)"></span>
+                <span class="column-title">Готово</span>
+                <span class="column-count">2</span>
+                <button class="column-add">+</button>
+              </div>
+              <div class="cards">
+                <article class="card is-done" draggable="true" data-task>
+                  <div class="card-title">Логотип для лендинга</div>
+                  <div class="card-meta">
+                    <span class="pill pill-blue">дизайн</span>
+                    <span class="card-date">28 ноя</span>
+                  </div>
+                </article>
+                <article class="card is-done" draggable="true" data-task>
+                  <div class="card-title">Оплата от «Гамма»</div>
+                  <div class="card-meta">
+                    <span class="pill pill-green">финансы</span>
+                    <span class="card-date">25 ноя</span>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- СПИСОК -->
+        <section class="view" id="view-list">
+          <div class="list-group">
+            <div class="list-group-title">Сегодня</div>
+            <label class="list-row"><input type="checkbox" /><span class="list-title">Созвон с подрядчиком</span><span class="pill pill-orange">срочно</span></label>
+            <label class="list-row"><input type="checkbox" /><span class="list-title">Ответить «Альфа» по брифу</span><span class="pill pill-purple">клиент</span></label>
+          </div>
+          <div class="list-group">
+            <div class="list-group-title">Завтра</div>
+            <label class="list-row"><input type="checkbox" /><span class="list-title">Прототип боковой панели</span><span class="pill pill-blue">дизайн</span></label>
+          </div>
+          <div class="list-group">
+            <div class="list-group-title">Позже</div>
+            <label class="list-row"><input type="checkbox" /><span class="list-title">Обновить прайс на декабрь</span><span class="pill pill-blue">продажи</span></label>
+            <label class="list-row"><input type="checkbox" /><span class="list-title">Договор с «Вектор»</span><span class="pill pill-green">документы</span></label>
+            <label class="list-row is-checked"><input type="checkbox" checked /><span class="list-title">Логотип для лендинга</span><span class="pill pill-blue">дизайн</span></label>
+          </div>
+        </section>
+
+        <!-- ТАБЛИЦА -->
+        <section class="view" id="view-table">
+          <div class="filters" id="filters">
+            <button class="chip is-active" data-filter="all">Все</button>
+            <button class="chip" data-filter="doing">Активные</button>
+            <button class="chip" data-filter="overdue">Просроченные</button>
+          </div>
+          <div class="table-wrap">
+            <table class="table" id="task-table">
+              <thead>
+                <tr><th>Задача</th><th>Статус</th><th>Бюджет</th><th>Дедлайн</th></tr>
+              </thead>
+              <tbody>
+                <tr data-status="doing"><td>Прототип панели</td><td><span class="pill pill-blue">в работе</span></td><td class="num">120 000 ₽</td><td>2 дек</td></tr>
+                <tr data-status="doing overdue"><td>Созвон с подрядчиком</td><td><span class="pill pill-orange">срочно</span></td><td class="num">—</td><td>1 дек</td></tr>
+                <tr data-status="doing"><td>Договор «Вектор»</td><td><span class="pill pill-blue">в работе</span></td><td class="num">85 000 ₽</td><td>8 дек</td></tr>
+                <tr data-status="done"><td>Логотип лендинга</td><td><span class="pill pill-green">готово</span></td><td class="num">40 000 ₽</td><td>28 ноя</td></tr>
+                <tr data-status="done"><td>Оплата «Гамма»</td><td><span class="pill pill-green">готово</span></td><td class="num">210 000 ₽</td><td>25 ноя</td></tr>
+                <tr data-status="doing overdue"><td>Отчёт за ноябрь</td><td><span class="pill pill-red">просрочен</span></td><td class="num">15 000 ₽</td><td>30 ноя</td></tr>
+              </tbody>
+              <tfoot>
+                <tr><td>Итого</td><td></td><td class="num" id="sum-budget">470 000 ₽</td><td></td></tr>
+              </tfoot>
+            </table>
+          </div>
+        </section>
+
+        <!-- ГАНТ -->
+        <section class="view" id="view-gantt">
+          <div class="gantt">
+            <div class="gantt-days">
+              <span>1</span><span>3</span><span>5</span><span>7</span><span>9</span><span>11</span><span>13</span>
+            </div>
+            <div class="gantt-rows">
+              <div class="gantt-row">
+                <div class="gantt-label">Прототип панели</div>
+                <div class="gantt-track"><div class="gantt-bar" style="left:7%;width:28%;background:var(--accent)"></div></div>
+              </div>
+              <div class="gantt-row">
+                <div class="gantt-label">Договор «Вектор»</div>
+                <div class="gantt-track"><div class="gantt-bar" style="left:28%;width:35%;background:var(--purple)"></div></div>
+              </div>
+              <div class="gantt-row">
+                <div class="gantt-label">Прайс декабрь</div>
+                <div class="gantt-track"><div class="gantt-bar" style="left:21%;width:21%;background:var(--orange)"></div></div>
+              </div>
+              <div class="gantt-row">
+                <div class="gantt-label">Запуск CRM v0.1</div>
+                <div class="gantt-track"><div class="gantt-bar" style="left:56%;width:42%;background:var(--green)"></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- КАЛЕНДАРЬ -->
+        <section class="view" id="view-calendar">
+          <div class="cal-head">
+            <button class="icon-btn">‹</button>
+            <span class="cal-title">Декабрь 2026</span>
+            <button class="icon-btn">›</button>
+          </div>
+          <div class="cal-grid cal-week">
+            <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+          </div>
+          <div class="cal-grid" id="cal-grid"></div>
+          <div class="cal-legend">● — есть задачи</div>
+        </section>
+      </main>
+
+      <!-- FAB -->
+      <button class="fab" title="Новая задача">+</button>
+
+      <!-- Карточка задачи -->
+      <div class="sheet-backdrop" id="sheet-backdrop"></div>
+      <div class="sheet" id="sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <span class="pill pill-blue">дизайн</span>
+          <button class="icon-btn" id="sheet-close">✕</button>
+        </div>
+        <h2 class="sheet-title">Прототип боковой панели</h2>
+        <div class="sheet-props">
+          <div class="prop"><span>Статус</span><b>В работе</b></div>
+          <div class="prop"><span>Дедлайн</span><b>2 декабря</b></div>
+          <div class="prop"><span>Бюджет</span><b>120 000 ₽</b></div>
+        </div>
+        <div class="editor">
+          <div class="editor-toolbar">
+            <button>B</button><button><i>I</i></button><button>S</button>
+            <span class="tb-sep"></span>
+            <button>• Список</button><button>☑</button><button>H2</button>
+            <span class="tb-sep"></span>
+            <button>🔗</button><button>🖼</button><button>@</button>
+          </div>
+          <div class="editor-body" contenteditable="true">
+            <p>Собрать интерактивный макет панели: <b>канбан</b>, список, таблица с суммами, гант и календарь.</p>
+            <p>Стиль — мягкий светлый, скругления 14–18 px, акцент <b>#007AFF</b>.</p>
+          </div>
+        </div>
+        <div class="attachments">
+          <div class="attach-title">Вложения</div>
+          <div class="attach-row">
+            <div class="attach-img"></div>
+            <div class="attach-chip">🔗 figma.com/sidepanel-crm</div>
+            <div class="attach-chip">🎬 demo.mp4</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
