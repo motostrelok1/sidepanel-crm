@@ -1,7 +1,15 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { useEditor, EditorContent } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
-import type { Attachment, Status, Task } from '../types';
+import type { Attachment, Status, TagColor, Task } from '../types';
+
+const TAG_COLORS: { id: TagColor; color: string }[] = [
+  { id: 'blue', color: 'var(--accent)' },
+  { id: 'green', color: 'var(--green)' },
+  { id: 'orange', color: 'var(--orange)' },
+  { id: 'purple', color: 'var(--purple)' },
+  { id: 'red', color: 'var(--red)' },
+];
 
 interface Props {
   task: Task;
@@ -11,6 +19,7 @@ interface Props {
 
 export default function TaskSheet({ task, onClose, onUpdate }: Props) {
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [tagOpen, setTagOpen] = useState(false);
   const editor = useEditor({
     extensions: [StarterKit],
     content: task.description ?? '<p>Добавьте описание…</p>',
@@ -65,9 +74,38 @@ export default function TaskSheet({ task, onClose, onUpdate }: Props) {
     <div className="sheet is-open">
       <div className="sheet-handle" />
       <div className="sheet-head">
-        <span className={`pill pill-${task.tagColor}`}>{task.tag}</span>
+        <button
+          className={`pill pill-${task.tagColor} tag-btn`}
+          title="Изменить тег"
+          onClick={() => setTagOpen((o) => !o)}
+        >
+          {task.tag}
+        </button>
         <button className="icon-btn" onClick={onClose}>✕</button>
       </div>
+      {tagOpen && (
+        <div className="tag-editor">
+          <input
+            className="tag-input"
+            value={task.tag}
+            placeholder="Название тега"
+            onChange={(e) => onUpdate({ tag: e.target.value })}
+          />
+          <div className="tag-colors">
+            {TAG_COLORS.map((c) => (
+              <button
+                key={c.id}
+                className={
+                  'tag-color' + (task.tagColor === c.id ? ' is-active' : '')
+                }
+                style={{ background: c.color }}
+                title={c.id}
+                onClick={() => onUpdate({ tagColor: c.id })}
+              />
+            ))}
+          </div>
+        </div>
+      )}
       <input
         className="sheet-title-input"
         value={task.title}
