@@ -481,3 +481,12 @@ a.attach-chip:hover { background: var(--surface-2); }
 .prop-input:focus { background: var(--surface); box-shadow: 0 0 0 1.5px var(--accent); }
 input.prop-input { cursor: text; }
 .prop-input::-webkit-calendar-picker-indicator { cursor: pointer; opacity: 0.55; }
+
+/* Редактируемый заголовок задачи */
+.sheet-title-input {
+  width: 100%; border: none; background: transparent;
+  font-size: 18px; font-weight: 700; letter-spacing: -0.3px;
+  color: var(--text); font-family: inherit; outline: none;
+  margin: 8px 0 10px; padding: 2px 4px; border-radius: 8px;
+}
+.sheet-title-input:focus { box-shadow: 0 0 0 1.5px var(--accent); background: var(--surface); }

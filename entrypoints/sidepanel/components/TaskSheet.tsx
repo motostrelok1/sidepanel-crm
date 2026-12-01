@@ -68,7 +68,12 @@ export default function TaskSheet({ task, onClose, onUpdate }: Props) {
         <span className={`pill pill-${task.tagColor}`}>{task.tag}</span>
         <button className="icon-btn" onClick={onClose}>✕</button>
       </div>
-      <h2 className="sheet-title">{task.title}</h2>
+      <input
+        className="sheet-title-input"
+        value={task.title}
+        placeholder="Название задачи"
+        onChange={(e) => onUpdate({ title: e.target.value })}
+      />
 
       <div className="sheet-props">
         <div className="prop">
