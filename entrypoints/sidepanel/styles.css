@@ -524,3 +524,23 @@ input.prop-input { cursor: text; }
 
 /* Гант: задачи без срока */
 .gantt-label-muted { color: var(--muted); font-weight: 500; }
+
+/* Календарь: окошко задач дня */
+.cal-day.is-selected { outline: 2px solid var(--accent); outline-offset: -2px; }
+.cal-day-pop {
+  margin-top: 10px; background: var(--surface);
+  border-radius: var(--r-md); padding: 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+.cal-day-pop-head {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 13px; font-weight: 700; margin-bottom: 8px;
+}
+.cal-day-task {
+  display: flex; align-items: center; gap: 8px;
+  width: 100%; border: none; background: transparent;
+  border-radius: var(--r-sm); padding: 8px;
+  font-family: inherit; cursor: pointer; text-align: left;
+}
+.cal-day-task:hover { background: var(--bg); }
+.cal-day-task-title { font-size: 13px; font-weight: 500; color: var(--text); }

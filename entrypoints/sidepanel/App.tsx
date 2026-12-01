@@ -169,7 +169,7 @@ export default function App() {
         )}
         {view === 'table' && <TableView tasks={spaceTasks} onOpen={setSelectedId} />}
         {view === 'gantt' && <GanttView tasks={spaceTasks} />}
-        {view === 'calendar' && <CalendarView tasks={spaceTasks} />}
+        {view === 'calendar' && <CalendarView tasks={spaceTasks} onOpen={setSelectedId} />}
         {view === 'notes' && <NotesView />}
       </main>
 
