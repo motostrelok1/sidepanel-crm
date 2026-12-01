@@ -34,7 +34,6 @@ export const initialTasks: Task[] = [
     tagColor: 'blue',
     dueDate: '2026-12-05',
     budget: null,
-    gantt: { start: 4, length: 3 },
   },
   {
     id: '3',
@@ -60,7 +59,6 @@ export const initialTasks: Task[] = [
       { id: 'a3', kind: 'image', name: 'mockup.png', src: DEMO_IMAGE },
       { id: 'a4', kind: 'media', name: 'demo.mp4', src: '' },
     ],
-    gantt: { start: 1, length: 4 },
     description:
       '<p>Собрать интерактивный макет панели: <b>канбан</b>, список, таблица с суммами, гант и календарь.</p><p>Стиль — мягкий светлый, акцент <b>#007AFF</b>.</p>',
   },
@@ -73,7 +71,6 @@ export const initialTasks: Task[] = [
     tagColor: 'green',
     dueDate: '2026-12-08',
     budget: 85000,
-    gantt: { start: 5, length: 5 },
   },
   {
     id: '6',

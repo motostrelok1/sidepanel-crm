@@ -110,7 +110,7 @@ export default function Dashboard() {
         </div>
 
         <div className="dash-widget dash-wide">
-          <div className="dash-widget-title">Гант · 1–14 декабря</div>
+          <div className="dash-widget-title">Гант · ближайшие 2 недели</div>
           <GanttView tasks={tasks} />
         </div>
 

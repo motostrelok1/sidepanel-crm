@@ -31,8 +31,6 @@ export interface Task {
   budget: number | null;
   overdue?: boolean;
   attachments?: Attachment[];
-  /** Позиция на диаграмме Ганта: день начала и длительность (в днях) */
-  gantt?: { start: number; length: number };
   /** HTML-описание для TipTap */
   description?: string;
 }

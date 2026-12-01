@@ -521,3 +521,6 @@ input.prop-input { cursor: text; }
   background: var(--bg); border-radius: var(--r-sm);
   padding: 8px 10px; margin-bottom: 8px;
 }
+
+/* Гант: задачи без срока */
+.gantt-label-muted { color: var(--muted); font-weight: 500; }

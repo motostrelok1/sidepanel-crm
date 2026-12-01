@@ -1,7 +1,10 @@
-import type { Task } from '../types';
+import type { TagColor, Task } from '../types';
 
-const WINDOW_DAYS = 14; // 1–14 декабря
-const BAR_COLORS: Record<string, string> = {
+const WINDOW_DAYS = 14; // окно — 2 недели от сегодня
+const DEFAULT_LEN = 3; // длительность бара по умолчанию, дней
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+const BAR_COLORS: Record<TagColor, string> = {
   blue: 'var(--accent)',
   green: 'var(--green)',
   orange: 'var(--orange)',
@@ -10,20 +13,37 @@ const BAR_COLORS: Record<string, string> = {
 };
 
 export default function GanttView({ tasks }: { tasks: Task[] }) {
-  const rows = tasks.filter((t) => t.gantt);
-  const dayMarks = [1, 3, 5, 7, 9, 11, 13];
+  const start = new Date();
+  start.setHours(0, 0, 0, 0);
+
+  const dayMarks = Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(start.getTime() + i * 2 * DAY_MS);
+    return d.getDate();
+  });
+
+  const withDates = tasks
+    .filter((t) => t.dueDate)
+    .map((t) => {
+      const due = new Date(t.dueDate! + 'T00:00:00');
+      const endOffset = Math.round((due.getTime() - start.getTime()) / DAY_MS) + 1;
+      return { task: t, startOffset: endOffset - DEFAULT_LEN };
+    })
+    .filter((r) => r.startOffset < WINDOW_DAYS && r.startOffset + DEFAULT_LEN > 0)
+    .sort((a, b) => a.startOffset - b.startOffset);
+
+  const withoutDates = tasks.filter((t) => !t.dueDate);
 
   return (
     <div className="gantt">
       <div className="gantt-days">
-        {dayMarks.map((d) => (
-          <span key={d}>{d}</span>
+        {dayMarks.map((d, i) => (
+          <span key={i}>{d}</span>
         ))}
       </div>
       <div className="gantt-rows">
-        {rows.map((task) => {
-          const left = ((task.gantt!.start - 1) / WINDOW_DAYS) * 100;
-          const width = (task.gantt!.length / WINDOW_DAYS) * 100;
+        {withDates.map(({ task, startOffset }) => {
+          const left = Math.max(0, startOffset);
+          const right = Math.min(WINDOW_DAYS, startOffset + DEFAULT_LEN);
           return (
             <div className="gantt-row" key={task.id}>
               <div className="gantt-label">{task.title}</div>
@@ -31,8 +51,8 @@ export default function GanttView({ tasks }: { tasks: Task[] }) {
                 <div
                   className="gantt-bar"
                   style={{
-                    left: `${left}%`,
-                    width: `${width}%`,
+                    left: `${(left / WINDOW_DAYS) * 100}%`,
+                    width: `${((right - left) / WINDOW_DAYS) * 100}%`,
                     background: BAR_COLORS[task.tagColor] ?? 'var(--accent)',
                   }}
                 />
@@ -40,6 +60,15 @@ export default function GanttView({ tasks }: { tasks: Task[] }) {
             </div>
           );
         })}
+        {withoutDates.map((task) => (
+          <div className="gantt-row" key={task.id}>
+            <div className="gantt-label gantt-label-muted">{task.title}</div>
+            <div className="gantt-track" />
+          </div>
+        ))}
+      </div>
+      <div className="cal-legend">
+        Бар заканчивается в дедлайн задачи · 2 недели от сегодня
       </div>
     </div>
   );
