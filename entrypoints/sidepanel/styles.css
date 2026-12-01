@@ -512,3 +512,12 @@ input.prop-input { cursor: text; }
   border: 2px solid transparent; cursor: pointer; padding: 0;
 }
 .tag-color.is-active { border-color: var(--text); }
+
+/* Список существующих тегов в карточке */
+.tag-editor-wrap { margin-top: 8px; }
+.tag-editor-wrap .tag-editor { margin-top: 0; }
+.tag-list {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  background: var(--bg); border-radius: var(--r-sm);
+  padding: 8px 10px; margin-bottom: 8px;
+}

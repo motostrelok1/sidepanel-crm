@@ -13,11 +13,12 @@ const TAG_COLORS: { id: TagColor; color: string }[] = [
 
 interface Props {
   task: Task;
+  tags: { name: string; color: TagColor }[];
   onClose: () => void;
   onUpdate: (patch: Partial<Task>) => void;
 }
 
-export default function TaskSheet({ task, onClose, onUpdate }: Props) {
+export default function TaskSheet({ task, tags, onClose, onUpdate }: Props) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [tagOpen, setTagOpen] = useState(false);
   const editor = useEditor({
@@ -84,25 +85,40 @@ export default function TaskSheet({ task, onClose, onUpdate }: Props) {
         <button className="icon-btn" onClick={onClose}>✕</button>
       </div>
       {tagOpen && (
-        <div className="tag-editor">
-          <input
-            className="tag-input"
-            value={task.tag}
-            placeholder="Название тега"
-            onChange={(e) => onUpdate({ tag: e.target.value })}
-          />
-          <div className="tag-colors">
-            {TAG_COLORS.map((c) => (
-              <button
-                key={c.id}
-                className={
-                  'tag-color' + (task.tagColor === c.id ? ' is-active' : '')
-                }
-                style={{ background: c.color }}
-                title={c.id}
-                onClick={() => onUpdate({ tagColor: c.id })}
-              />
-            ))}
+        <div className="tag-editor-wrap">
+          {tags.length > 0 && (
+            <div className="tag-list">
+              {tags.map((t) => (
+                <button
+                  key={t.name}
+                  className={`pill pill-${t.color} tag-btn`}
+                  onClick={() => onUpdate({ tag: t.name, tagColor: t.color })}
+                >
+                  {t.name}
+                </button>
+              ))}
+            </div>
+          )}
+          <div className="tag-editor">
+            <input
+              className="tag-input"
+              value={task.tag}
+              placeholder="Новый тег…"
+              onChange={(e) => onUpdate({ tag: e.target.value })}
+            />
+            <div className="tag-colors">
+              {TAG_COLORS.map((c) => (
+                <button
+                  key={c.id}
+                  className={
+                    'tag-color' + (task.tagColor === c.id ? ' is-active' : '')
+                  }
+                  style={{ background: c.color }}
+                  title={c.id}
+                  onClick={() => onUpdate({ tagColor: c.id })}
+                />
+              ))}
+            </div>
           </div>
         </div>
       )}

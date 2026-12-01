@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { Space, Status, Task, View } from './types';
+import type { Space, Status, TagColor, Task, View } from './types';
 import { initialSpaces, initialTasks } from './data';
 import { loadState, saveState } from './storage';
 import KanbanBoard from './components/KanbanBoard';
@@ -75,6 +75,15 @@ export default function App() {
   }, [activeSpaceId, hydrated]);
 
   const spaceTasks = tasks.filter((t) => t.spaceId === activeSpaceId);
+
+  // Уже использованные теги (имя → цвет) для выпадающего списка в карточке
+  const knownTags = Array.from(
+    tasks.reduce(
+      (m, t) => (m.has(t.tag) ? m : m.set(t.tag, t.tagColor)),
+      new Map<string, TagColor>(),
+    ),
+    ([name, color]) => ({ name, color }),
+  );
 
   const moveTask = (id: string, status: Status) =>
     setTasks((ts) => ts.map((t) => (t.id === id ? { ...t, status } : t)));
@@ -172,6 +181,7 @@ export default function App() {
           <TaskSheet
             key={selected.id}
             task={selected}
+            tags={knownTags}
             onClose={() => setSelectedId(null)}
             onUpdate={(patch) => updateTask(selected.id, patch)}
           />
