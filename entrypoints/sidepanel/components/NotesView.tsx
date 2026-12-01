@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useEditor, EditorContent } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import type { Note } from '../types';
 import { initialNotes, stripHtml } from '../data';
+import { loadState, saveState } from '../storage';
 
 function NoteEditor({ note, onChange }: { note: Note; onChange: (html: string) => void }) {
   const editor = useEditor({
@@ -39,7 +40,19 @@ function NoteEditor({ note, onChange }: { note: Note; onChange: (html: string) =
 
 export default function NotesView() {
   const [notes, setNotes] = useState<Note[]>(initialNotes);
+  const [hydrated, setHydrated] = useState(false);
   const [activeId, setActiveId] = useState<string | null>(null);
+
+  useEffect(() => {
+    loadState('notes', initialNotes).then((saved) => {
+      setNotes(saved);
+      setHydrated(true);
+    });
+  }, []);
+
+  useEffect(() => {
+    if (hydrated) saveState('notes', notes);
+  }, [notes, hydrated]);
 
   const active = notes.find((n) => n.id === activeId) ?? null;
 

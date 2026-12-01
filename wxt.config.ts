@@ -10,6 +10,6 @@ export default defineConfig({
   manifest: {
     name: 'Sidepanel CRM',
     description: 'CRM в боковой панели браузера: канбан, список, таблица, гант, календарь',
-    permissions: ['sidePanel', 'storage'],
+    permissions: ['sidePanel', 'storage', 'unlimitedStorage'],
   },
 });

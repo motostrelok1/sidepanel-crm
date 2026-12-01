@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { Status, Task, View } from './types';
 import { initialTasks } from './data';
+import { loadState, saveState } from './storage';
 import KanbanBoard from './components/KanbanBoard';
 import ListView from './components/ListView';
 import TableView from './components/TableView';
@@ -25,7 +26,20 @@ const openDashboard = () => {
 export default function App() {
   const [view, setView] = useState<View>('kanban');
   const [tasks, setTasks] = useState<Task[]>(initialTasks);
+  const [hydrated, setHydrated] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+
+  // Загружаем сохранённые задачи один раз, затем сохраняем каждое изменение
+  useEffect(() => {
+    loadState('tasks', initialTasks).then((saved) => {
+      setTasks(saved);
+      setHydrated(true);
+    });
+  }, []);
+
+  useEffect(() => {
+    if (hydrated) saveState('tasks', tasks);
+  }, [tasks, hydrated]);
 
   const moveTask = (id: string, status: Status) =>
     setTasks((ts) => ts.map((t) => (t.id === id ? { ...t, status } : t)));
@@ -36,6 +50,9 @@ export default function App() {
         t.id === id ? { ...t, status: t.status === 'done' ? 'doing' : 'done' } : t,
       ),
     );
+
+  const updateTask = (id: string, patch: Partial<Task>) =>
+    setTasks((ts) => ts.map((t) => (t.id === id ? { ...t, ...patch } : t)));
 
   const selected = tasks.find((t) => t.id === selectedId) ?? null;
 
@@ -83,7 +100,11 @@ export default function App() {
       {selected && (
         <>
           <div className="sheet-backdrop is-open" onClick={() => setSelectedId(null)} />
-          <TaskSheet task={selected} onClose={() => setSelectedId(null)} />
+          <TaskSheet
+            task={selected}
+            onClose={() => setSelectedId(null)}
+            onUpdate={(patch) => updateTask(selected.id, patch)}
+          />
         </>
       )}
     </div>

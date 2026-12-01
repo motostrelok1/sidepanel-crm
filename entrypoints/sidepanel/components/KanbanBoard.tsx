@@ -7,6 +7,27 @@ const COLUMNS: { id: Status; title: string; color: string }[] = [
   { id: 'done', title: 'Готово', color: 'var(--green)' },
 ];
 
+function AttachmentBadges({ task }: { task: Task }) {
+  if (!task.attachments || task.attachments.length === 0) return null;
+  const count = (kind: string) => task.attachments!.filter((a) => a.kind === kind).length;
+  const badges: [string, string, number][] = [
+    ['image', '🖼', count('image')],
+    ['link', '🔗', count('link')],
+    ['media', '🎬', count('media')],
+  ];
+  return (
+    <div className="card-foot">
+      {badges.map(([kind, icon, n]) =>
+        n > 0 ? (
+          <span className="attach" key={kind}>
+            {icon} {n}
+          </span>
+        ) : null,
+      )}
+    </div>
+  );
+}
+
 interface Props {
   tasks: Task[];
   onMove: (id: string, status: Status) => void;
@@ -60,19 +81,7 @@ export default function KanbanBoard({ tasks, onMove, onOpen }: Props) {
                       <span className="card-date">{fmtDue(task.dueDay)}</span>
                     )}
                   </div>
-                  {(task.attachments || task.budget) && (
-                    <div className="card-foot">
-                      {task.attachments?.images ? (
-                        <span className="attach">🖼 {task.attachments.images}</span>
-                      ) : null}
-                      {task.attachments?.links ? (
-                        <span className="attach">🔗 {task.attachments.links}</span>
-                      ) : null}
-                      {task.attachments?.media ? (
-                        <span className="attach">🎬 {task.attachments.media}</span>
-                      ) : null}
-                    </div>
-                  )}
+                  <AttachmentBadges task={task} />
                 </article>
               ))}
             </div>

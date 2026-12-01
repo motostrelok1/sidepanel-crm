@@ -1,6 +1,15 @@
 export type Status = 'new' | 'doing' | 'done';
 export type TagColor = 'blue' | 'green' | 'orange' | 'purple' | 'red';
 export type View = 'kanban' | 'list' | 'table' | 'gantt' | 'calendar' | 'notes';
+export type AttachmentKind = 'image' | 'link' | 'media';
+
+export interface Attachment {
+  id: string;
+  kind: AttachmentKind;
+  name: string;
+  /** data URL для загруженных файлов, https:// для ссылок */
+  src: string;
+}
 
 export interface Task {
   id: string;
@@ -13,7 +22,7 @@ export interface Task {
   /** Бюджет в рублях, null — не задан */
   budget: number | null;
   overdue?: boolean;
-  attachments?: { images?: number; links?: number; media?: number };
+  attachments?: Attachment[];
   /** Позиция на диаграмме Ганта: день начала и длительность (в днях) */
   gantt?: { start: number; length: number };
   /** HTML-описание для TipTap */
