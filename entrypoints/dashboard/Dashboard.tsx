@@ -1,5 +1,8 @@
-import { initialNotes, initialTasks, fmtDue, fmtMoney, stripHtml } from '../sidepanel/data';
+import { initialNotes, initialSpaces, initialTasks, fmtDue, fmtMoney, stripHtml } from '../sidepanel/data';
 import GanttView from '../sidepanel/components/GanttView';
+
+const spaceColor = (id: string) =>
+  initialSpaces.find((s) => s.id === id)?.color ?? 'var(--muted)';
 
 const COLUMNS = [
   { id: 'new', title: 'Новые', color: 'var(--purple)' },
@@ -71,6 +74,10 @@ export default function Dashboard() {
                       >
                         <div className="card-title">{task.title}</div>
                         <div className="card-meta">
+                          <span
+                            className="space-dot"
+                            style={{ background: spaceColor(task.spaceId) }}
+                          />
                           <span className={`pill pill-${task.tagColor}`}>{task.tag}</span>
                           {task.dueDay !== null && (
                             <span className="card-date">{fmtDue(task.dueDay)}</span>

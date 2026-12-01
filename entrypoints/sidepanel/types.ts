@@ -11,10 +11,18 @@ export interface Attachment {
   src: string;
 }
 
+export interface Space {
+  id: string;
+  name: string;
+  color: string;
+}
+
 export interface Task {
   id: string;
   title: string;
   status: Status;
+  /** Пространство, которому принадлежит задача */
+  spaceId: string;
   tag: string;
   tagColor: TagColor;
   /** Дата дедлайна в декабре 2026 (день месяца), null — без срока */

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import type { Status, Task, View } from './types';
-import { initialTasks } from './data';
+import type { Space, Status, Task, View } from './types';
+import { initialSpaces, initialTasks } from './data';
 import { loadState, saveState } from './storage';
 import KanbanBoard from './components/KanbanBoard';
 import ListView from './components/ListView';
@@ -9,6 +9,7 @@ import GanttView from './components/GanttView';
 import CalendarView from './components/CalendarView';
 import NotesView from './components/NotesView';
 import TaskSheet from './components/TaskSheet';
+import SpaceSwitcher from './components/SpaceSwitcher';
 
 const TABS: { id: View; label: string }[] = [
   { id: 'kanban', label: 'Канбан' },
@@ -19,6 +20,8 @@ const TABS: { id: View; label: string }[] = [
   { id: 'notes', label: 'Заметки' },
 ];
 
+const SPACE_COLORS = ['#007AFF', '#AF52DE', '#34C759', '#FF9500', '#FF3B30', '#5AC8FA'];
+
 const openDashboard = () => {
   chrome.tabs.create({ url: chrome.runtime.getURL('/dashboard.html') });
 };
@@ -26,13 +29,25 @@ const openDashboard = () => {
 export default function App() {
   const [view, setView] = useState<View>('kanban');
   const [tasks, setTasks] = useState<Task[]>(initialTasks);
+  const [spaces, setSpaces] = useState<Space[]>(initialSpaces);
+  const [activeSpaceId, setActiveSpaceId] = useState<string>(initialSpaces[0].id);
   const [hydrated, setHydrated] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
-  // Загружаем сохранённые задачи один раз, затем сохраняем каждое изменение
+  // Загружаем сохранённое состояние один раз, затем сохраняем изменения
   useEffect(() => {
-    loadState('tasks', initialTasks).then((saved) => {
-      setTasks(saved);
+    Promise.all([
+      loadState('tasks', initialTasks),
+      loadState('spaces', initialSpaces),
+      loadState('activeSpace', initialSpaces[0].id),
+    ]).then(([savedTasks, savedSpaces, savedSpace]) => {
+      // совместимость: задачи без пространства попадают в первое
+      const migrated = savedTasks.map((t) =>
+        t.spaceId ? t : { ...t, spaceId: savedSpaces[0]?.id ?? 'personal' },
+      );
+      setTasks(migrated);
+      setSpaces(savedSpaces);
+      setActiveSpaceId(savedSpace);
       setHydrated(true);
     });
   }, []);
@@ -40,6 +55,16 @@ export default function App() {
   useEffect(() => {
     if (hydrated) saveState('tasks', tasks);
   }, [tasks, hydrated]);
+
+  useEffect(() => {
+    if (hydrated) saveState('spaces', spaces);
+  }, [spaces, hydrated]);
+
+  useEffect(() => {
+    if (hydrated) saveState('activeSpace', activeSpaceId);
+  }, [activeSpaceId, hydrated]);
+
+  const spaceTasks = tasks.filter((t) => t.spaceId === activeSpaceId);
 
   const moveTask = (id: string, status: Status) =>
     setTasks((ts) => ts.map((t) => (t.id === id ? { ...t, status } : t)));
@@ -53,6 +78,31 @@ export default function App() {
 
   const updateTask = (id: string, patch: Partial<Task>) =>
     setTasks((ts) => ts.map((t) => (t.id === id ? { ...t, ...patch } : t)));
+
+  const createSpace = (name: string) => {
+    const id = 'space-' + Date.now();
+    const color = SPACE_COLORS[spaces.length % SPACE_COLORS.length];
+    setSpaces((ss) => [...ss, { id, name, color }]);
+    setActiveSpaceId(id);
+  };
+
+  const createTask = () => {
+    const id = 'task-' + Date.now();
+    setTasks((ts) => [
+      {
+        id,
+        title: 'Новая задача',
+        status: 'new',
+        spaceId: activeSpaceId,
+        tag: 'задача',
+        tagColor: 'blue',
+        dueDay: null,
+        budget: null,
+      },
+      ...ts,
+    ]);
+    setSelectedId(id);
+  };
 
   const selected = tasks.find((t) => t.id === selectedId) ?? null;
 
@@ -70,6 +120,15 @@ export default function App() {
         </div>
       </header>
 
+      <div className="space-row">
+        <SpaceSwitcher
+          spaces={spaces}
+          activeId={activeSpaceId}
+          onSelect={setActiveSpaceId}
+          onCreate={createSpace}
+        />
+      </div>
+
       <nav className="tabs">
         {TABS.map((tab) => (
           <button
@@ -84,18 +143,18 @@ export default function App() {
 
       <main className="content">
         {view === 'kanban' && (
-          <KanbanBoard tasks={tasks} onMove={moveTask} onOpen={setSelectedId} />
+          <KanbanBoard tasks={spaceTasks} onMove={moveTask} onOpen={setSelectedId} />
         )}
         {view === 'list' && (
-          <ListView tasks={tasks} onToggle={toggleDone} onOpen={setSelectedId} />
+          <ListView tasks={spaceTasks} onToggle={toggleDone} onOpen={setSelectedId} />
         )}
-        {view === 'table' && <TableView tasks={tasks} onOpen={setSelectedId} />}
-        {view === 'gantt' && <GanttView tasks={tasks} />}
-        {view === 'calendar' && <CalendarView tasks={tasks} />}
+        {view === 'table' && <TableView tasks={spaceTasks} onOpen={setSelectedId} />}
+        {view === 'gantt' && <GanttView tasks={spaceTasks} />}
+        {view === 'calendar' && <CalendarView tasks={spaceTasks} />}
         {view === 'notes' && <NotesView />}
       </main>
 
-      <button className="fab" title="Новая задача">+</button>
+      <button className="fab" title="Новая задача" onClick={createTask}>+</button>
 
       {selected && (
         <>
