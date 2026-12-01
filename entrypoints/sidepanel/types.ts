@@ -25,8 +25,8 @@ export interface Task {
   spaceId: string;
   tag: string;
   tagColor: TagColor;
-  /** Дата дедлайна в декабре 2026 (день месяца), null — без срока */
-  dueDay: number | null;
+  /** Дедлайн в формате ISO (YYYY-MM-DD), null — без срока */
+  dueDate: string | null;
   /** Бюджет в рублях, null — не задан */
   budget: number | null;
   overdue?: boolean;

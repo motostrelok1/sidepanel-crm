@@ -35,8 +35,8 @@ export default function ListView({ tasks, onToggle, onOpen }: Props) {
                 <span className="list-title" onClick={() => onOpen(task.id)}>
                   {task.title}
                 </span>
-                {task.dueDay !== null && (
-                  <span className="card-date">{fmtDue(task.dueDay)}</span>
+                {task.dueDate !== null && (
+                  <span className="card-date">{fmtDue(task.dueDate)}</span>
                 )}
                 <span className={`pill pill-${task.tagColor}`}>{task.tag}</span>
               </label>

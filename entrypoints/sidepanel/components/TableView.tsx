@@ -66,7 +66,7 @@ export default function TableView({ tasks, onOpen }: Props) {
                 <td className="num">
                   {task.budget !== null ? fmtMoney(task.budget) : '—'}
                 </td>
-                <td className="num">{fmtDue(task.dueDay)}</td>
+                <td className="num">{fmtDue(task.dueDate)}</td>
               </tr>
             ))}
           </tbody>

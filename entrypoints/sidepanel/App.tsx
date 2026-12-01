@@ -41,10 +41,20 @@ export default function App() {
       loadState('spaces', initialSpaces),
       loadState('activeSpace', initialSpaces[0].id),
     ]).then(([savedTasks, savedSpaces, savedSpace]) => {
-      // совместимость: задачи без пространства попадают в первое
-      const migrated = savedTasks.map((t) =>
-        t.spaceId ? t : { ...t, spaceId: savedSpaces[0]?.id ?? 'personal' },
-      );
+      // совместимость: задачи без пространства попадают в первое,
+      // старый формат dueDay (день декабря) переводим в ISO-дату
+      const migrated = savedTasks.map((t) => {
+        let out = t.spaceId ? t : { ...t, spaceId: savedSpaces[0]?.id ?? 'personal' };
+        const legacy = out as Task & { dueDay?: number | null };
+        if (legacy.dueDay !== undefined) {
+          const { dueDay, ...rest } = legacy;
+          out = {
+            ...rest,
+            dueDate: dueDay ? `2026-12-${String(dueDay).padStart(2, '0')}` : null,
+          };
+        }
+        return out;
+      });
       setTasks(migrated);
       setSpaces(savedSpaces);
       setActiveSpaceId(savedSpace);
@@ -96,7 +106,7 @@ export default function App() {
         spaceId: activeSpaceId,
         tag: 'задача',
         tagColor: 'blue',
-        dueDay: null,
+        dueDate: null,
         budget: null,
       },
       ...ts,
@@ -160,6 +170,7 @@ export default function App() {
         <>
           <div className="sheet-backdrop is-open" onClick={() => setSelectedId(null)} />
           <TaskSheet
+            key={selected.id}
             task={selected}
             onClose={() => setSelectedId(null)}
             onUpdate={(patch) => updateTask(selected.id, patch)}

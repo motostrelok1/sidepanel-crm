@@ -1,8 +1,7 @@
 import { useRef } from 'react';
 import { useEditor, EditorContent } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
-import type { Attachment, Task } from '../types';
-import { fmtDue, fmtMoney } from '../data';
+import type { Attachment, Status, Task } from '../types';
 
 interface Props {
   task: Task;
@@ -15,6 +14,7 @@ export default function TaskSheet({ task, onClose, onUpdate }: Props) {
   const editor = useEditor({
     extensions: [StarterKit],
     content: task.description ?? '<p>Добавьте описание…</p>',
+    onUpdate: ({ editor }) => onUpdate({ description: editor.getHTML() }),
   });
 
   const cmd = (fn: () => void) => (e: React.MouseEvent) => {
@@ -69,24 +69,42 @@ export default function TaskSheet({ task, onClose, onUpdate }: Props) {
         <button className="icon-btn" onClick={onClose}>✕</button>
       </div>
       <h2 className="sheet-title">{task.title}</h2>
+
       <div className="sheet-props">
         <div className="prop">
           <span>Статус</span>
-          <b>
-            {task.status === 'new'
-              ? 'Новая'
-              : task.status === 'doing'
-                ? 'В работе'
-                : 'Готово'}
-          </b>
+          <select
+            className="prop-input"
+            value={task.status}
+            onChange={(e) => onUpdate({ status: e.target.value as Status })}
+          >
+            <option value="new">Новая</option>
+            <option value="doing">В работе</option>
+            <option value="done">Готово</option>
+          </select>
         </div>
         <div className="prop">
           <span>Дедлайн</span>
-          <b>{fmtDue(task.dueDay)}</b>
+          <input
+            className="prop-input"
+            type="date"
+            value={task.dueDate ?? ''}
+            onChange={(e) => onUpdate({ dueDate: e.target.value || null })}
+          />
         </div>
         <div className="prop">
-          <span>Бюджет</span>
-          <b>{task.budget !== null ? fmtMoney(task.budget) : '—'}</b>
+          <span>Бюджет, ₽</span>
+          <input
+            className="prop-input"
+            type="number"
+            min="0"
+            step="1000"
+            placeholder="—"
+            value={task.budget ?? ''}
+            onChange={(e) =>
+              onUpdate({ budget: e.target.value === '' ? null : Number(e.target.value) })
+            }
+          />
         </div>
       </div>
 

@@ -17,7 +17,7 @@ export const initialTasks: Task[] = [
     spaceId: 'freelance',
     tag: 'клиент',
     tagColor: 'purple',
-    dueDay: 3,
+    dueDate: '2026-12-03',
     budget: null,
     attachments: [
       { id: 'a1', kind: 'image', name: 'brief.png', src: DEMO_IMAGE },
@@ -32,7 +32,7 @@ export const initialTasks: Task[] = [
     spaceId: 'work',
     tag: 'продажи',
     tagColor: 'blue',
-    dueDay: 5,
+    dueDate: '2026-12-05',
     budget: null,
     gantt: { start: 4, length: 3 },
   },
@@ -43,7 +43,7 @@ export const initialTasks: Task[] = [
     spaceId: 'freelance',
     tag: 'срочно',
     tagColor: 'orange',
-    dueDay: 1,
+    dueDate: '2026-12-01',
     budget: null,
     overdue: true,
   },
@@ -54,7 +54,7 @@ export const initialTasks: Task[] = [
     spaceId: 'personal',
     tag: 'дизайн',
     tagColor: 'blue',
-    dueDay: 2,
+    dueDate: '2026-12-02',
     budget: 120000,
     attachments: [
       { id: 'a3', kind: 'image', name: 'mockup.png', src: DEMO_IMAGE },
@@ -71,7 +71,7 @@ export const initialTasks: Task[] = [
     spaceId: 'work',
     tag: 'документы',
     tagColor: 'green',
-    dueDay: 8,
+    dueDate: '2026-12-08',
     budget: 85000,
     gantt: { start: 5, length: 5 },
   },
@@ -82,7 +82,7 @@ export const initialTasks: Task[] = [
     spaceId: 'work',
     tag: 'просрочен',
     tagColor: 'red',
-    dueDay: 1,
+    dueDate: '2026-12-01',
     budget: 15000,
     overdue: true,
   },
@@ -93,7 +93,7 @@ export const initialTasks: Task[] = [
     spaceId: 'freelance',
     tag: 'дизайн',
     tagColor: 'blue',
-    dueDay: null,
+    dueDate: null,
     budget: 40000,
   },
   {
@@ -103,13 +103,20 @@ export const initialTasks: Task[] = [
     spaceId: 'work',
     tag: 'финансы',
     tagColor: 'green',
-    dueDay: null,
+    dueDate: null,
     budget: 210000,
   },
 ];
 
 export const fmtMoney = (n: number) => n.toLocaleString('ru-RU') + ' ₽';
-export const fmtDue = (day: number | null) => (day === null ? '—' : `${day} дек`);
+
+/** Форматирует ISO-дату (YYYY-MM-DD) как «3 дек» */
+export const fmtDue = (iso: string | null) => {
+  if (!iso) return '—';
+  const d = new Date(iso + 'T00:00:00');
+  if (isNaN(d.getTime())) return '—';
+  return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
+};
 
 export const initialNotes: Note[] = [
   {

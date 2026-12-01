@@ -77,8 +77,8 @@ export default function KanbanBoard({ tasks, onMove, onOpen }: Props) {
                   <div className="card-title">{task.title}</div>
                   <div className="card-meta">
                     <span className={`pill pill-${task.tagColor}`}>{task.tag}</span>
-                    {task.dueDay !== null && (
-                      <span className="card-date">{fmtDue(task.dueDay)}</span>
+                    {task.dueDate !== null && (
+                      <span className="card-date">{fmtDue(task.dueDate)}</span>
                     )}
                   </div>
                   <AttachmentBadges task={task} />

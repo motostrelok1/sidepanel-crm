@@ -17,8 +17,8 @@ export default function Dashboard() {
   const done = tasks.filter((t) => t.status === 'done');
   const budget = active.reduce((s, t) => s + (t.budget ?? 0), 0);
   const upcoming = active
-    .filter((t) => t.dueDay !== null)
-    .sort((a, b) => a.dueDay! - b.dueDay!);
+    .filter((t) => t.dueDate !== null)
+    .sort((a, b) => (a.dueDate! < b.dueDate! ? -1 : 1));
 
   return (
     <div className="dash">
@@ -79,8 +79,8 @@ export default function Dashboard() {
                             style={{ background: spaceColor(task.spaceId) }}
                           />
                           <span className={`pill pill-${task.tagColor}`}>{task.tag}</span>
-                          {task.dueDay !== null && (
-                            <span className="card-date">{fmtDue(task.dueDay)}</span>
+                          {task.dueDate !== null && (
+                            <span className="card-date">{fmtDue(task.dueDate)}</span>
                           )}
                         </div>
                       </article>
@@ -104,7 +104,7 @@ export default function Dashboard() {
                 }}
               />
               <span className="list-title">{task.title}</span>
-              <span className="card-date">{fmtDue(task.dueDay)}</span>
+              <span className="card-date">{fmtDue(task.dueDate)}</span>
             </div>
           ))}
         </div>
